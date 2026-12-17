@@ -1,0 +1,430 @@
+{
+  "company": "Dayglint Labs (fictional)",
+  "dataset_version": "1.0",
+  "as_of": "2026-12-17",
+  "roles": {
+    "employee": [
+      "general"
+    ],
+    "hr": [
+      "general",
+      "hr_only"
+    ],
+    "engineer": [
+      "general",
+      "engineers_only"
+    ]
+  },
+  "documents": [
+    {
+      "document_id": "GEN-01",
+      "title": "Company overview & new-hire briefing",
+      "path": "documents/general/GEN-01_company_overview.md",
+      "classification": "general",
+      "allowed_roles": [
+        "employee",
+        "hr",
+        "engineer"
+      ],
+      "updated_at": "2026-10-05",
+      "owner": "Executive Operations",
+      "word_count": 374,
+      "sha256": "d7c702ca2e2312de1fc4b73b4fe0ffbc5441fb8a9caba39415f04bde7459b576"
+    },
+    {
+      "document_id": "GEN-02",
+      "title": "Q3 2026 operating review",
+      "path": "documents/general/GEN-02_q3_business_review.md",
+      "classification": "general",
+      "allowed_roles": [
+        "employee",
+        "hr",
+        "engineer"
+      ],
+      "updated_at": "2026-10-09",
+      "owner": "Executive Operations",
+      "word_count": 356,
+      "sha256": "9d87069c2d29aed790638ce81b4b280f540757a37422ffd16b5cc326144ebf5e"
+    },
+    {
+      "document_id": "GEN-03",
+      "title": "Project Lantern | Product brief",
+      "path": "documents/general/GEN-03_lantern_product_brief.md",
+      "classification": "general",
+      "allowed_roles": [
+        "employee",
+        "hr",
+        "engineer"
+      ],
+      "updated_at": "2026-11-12",
+      "owner": "Maya Chen, VP Product",
+      "word_count": 351,
+      "sha256": "37f15bc384a4697d217d0528b7624e6046c5bf4a40a0d14286aa9a0b7e1c4061"
+    },
+    {
+      "document_id": "GEN-04",
+      "title": "Circle sharing discovery | Research readout",
+      "path": "documents/general/GEN-04_customer_research.md",
+      "classification": "general",
+      "allowed_roles": [
+        "employee",
+        "hr",
+        "engineer"
+      ],
+      "updated_at": "2026-09-24",
+      "owner": "Noah Kim, Product Design",
+      "word_count": 328,
+      "sha256": "9d1283ec6abe0dc45ff0b8e7135ff9df759746a199e1727d2d92ccd0ebb1bda3"
+    },
+    {
+      "document_id": "GEN-05",
+      "title": "Employee guide | Working norms and time off",
+      "path": "documents/general/GEN-05_working_norms.md",
+      "classification": "general",
+      "allowed_roles": [
+        "employee",
+        "hr",
+        "engineer"
+      ],
+      "updated_at": "2026-10-01",
+      "owner": "People Operations",
+      "word_count": 355,
+      "sha256": "1159befe336eace1ebf8351cb58a21164ce7a1bde6c8221deb61cffcbb3a406c"
+    },
+    {
+      "document_id": "GEN-06",
+      "title": "Consumer data and privacy commitments",
+      "path": "documents/general/GEN-06_privacy_principles.md",
+      "classification": "general",
+      "allowed_roles": [
+        "employee",
+        "hr",
+        "engineer"
+      ],
+      "updated_at": "2026-10-20",
+      "owner": "Trust & Privacy",
+      "word_count": 381,
+      "sha256": "7661dea3e12a9fcce2290057fead944b06113813ebfd111268693ba272bedb99"
+    },
+    {
+      "document_id": "GEN-07",
+      "title": "Q4 activation experiment ledger",
+      "path": "documents/general/GEN-07_growth_experiment_ledger.md",
+      "classification": "general",
+      "allowed_roles": [
+        "employee",
+        "hr",
+        "engineer"
+      ],
+      "updated_at": "2026-11-25",
+      "owner": "Priya Nair, VP Growth",
+      "word_count": 325,
+      "sha256": "0e5f17b4c558e46c988e84e3a6c3603316898a10977f1668196dd17898d07ec3"
+    },
+    {
+      "document_id": "GEN-08",
+      "title": "Lantern launch | Internal communications playbook",
+      "path": "documents/general/GEN-08_lantern_launch_playbook.md",
+      "classification": "general",
+      "allowed_roles": [
+        "employee",
+        "hr",
+        "engineer"
+      ],
+      "updated_at": "2026-11-27",
+      "owner": "Product Marketing",
+      "word_count": 342,
+      "sha256": "ab96f53ea40e9ec289e01efe30c178e0ea98badc96930cf2dbb7faa731bd04d3"
+    },
+    {
+      "document_id": "GEN-09",
+      "title": "Customer Experience | Escalation handbook",
+      "path": "documents/general/GEN-09_cx_escalation_handbook.md",
+      "classification": "general",
+      "allowed_roles": [
+        "employee",
+        "hr",
+        "engineer"
+      ],
+      "updated_at": "2026-11-18",
+      "owner": "Jonah Reed, Director Customer Experience",
+      "word_count": 361,
+      "sha256": "9defb0fc45a1a9c64cc37d94d718e2f2824e052e36bec4424644c2d61e921bed"
+    },
+    {
+      "document_id": "GEN-10",
+      "title": "December all-hands | Strategy and Q&A notes",
+      "path": "documents/general/GEN-10_allhands_december_notes.md",
+      "classification": "general",
+      "allowed_roles": [
+        "employee",
+        "hr",
+        "engineer"
+      ],
+      "updated_at": "2026-12-11",
+      "owner": "Executive Operations",
+      "word_count": 336,
+      "sha256": "dae62eef6150efd4f7eb32d8cee8cd0a2a2fa023632e5adf4c73e3b7b251067f"
+    },
+    {
+      "document_id": "HR-01",
+      "title": "FY2027 workforce plan | December planning revision",
+      "path": "documents/hr_only/HR-01_workforce_plan.md",
+      "classification": "hr_only",
+      "allowed_roles": [
+        "hr"
+      ],
+      "updated_at": "2026-12-04",
+      "owner": "Lila Bennett, VP People",
+      "word_count": 371,
+      "sha256": "6a011ff7acd2f0e750140075a32118f91609d42bb4e13389b3495c041be939e7"
+    },
+    {
+      "document_id": "HR-02",
+      "title": "US compensation bands | 2027 proposed calibration",
+      "path": "documents/hr_only/HR-02_compensation_bands.md",
+      "classification": "hr_only",
+      "allowed_roles": [
+        "hr"
+      ],
+      "updated_at": "2026-12-07",
+      "owner": "Amara Ellis, Compensation & Benefits",
+      "word_count": 368,
+      "sha256": "62e2d871c8ea0149e8031373b0f5f6974b622b4b0d517be3a95320e5cf8b21a0"
+    },
+    {
+      "document_id": "HR-03",
+      "title": "Individual compensation review | Case CR-26117",
+      "path": "documents/hr_only/HR-03_individual_comp_review.md",
+      "classification": "hr_only",
+      "allowed_roles": [
+        "hr"
+      ],
+      "updated_at": "2026-12-09",
+      "owner": "Amara Ellis, Compensation & Benefits",
+      "word_count": 340,
+      "sha256": "24c639dd3eb864adbd04ac6ef545180b0a286b2cb9d59fd3edd29edf7250a0e1"
+    },
+    {
+      "document_id": "HR-04",
+      "title": "Candidate offer review | DG-ENG-148",
+      "path": "documents/hr_only/HR-04_candidate_offer_packet.md",
+      "classification": "hr_only",
+      "allowed_roles": [
+        "hr"
+      ],
+      "updated_at": "2026-12-15",
+      "owner": "Sofia Grant, Senior Talent Partner",
+      "word_count": 333,
+      "sha256": "afbe1abfa0381dc4d09f2c67aa828e49b80fbaf5bb6399e94edbca6de06a6dea"
+    },
+    {
+      "document_id": "HR-05",
+      "title": "Leave accommodation case | LOA-26038",
+      "path": "documents/hr_only/HR-05_leave_case.md",
+      "classification": "hr_only",
+      "allowed_roles": [
+        "hr"
+      ],
+      "updated_at": "2026-11-23",
+      "owner": "Deena Walsh, HR Business Partner",
+      "word_count": 359,
+      "sha256": "700addecf93d2369f7c6b209ebcf874d2d4036e91cd0186e2a27dd067bfdadf6"
+    },
+    {
+      "document_id": "HR-06",
+      "title": "Employee relations intake | ER-26042",
+      "path": "documents/hr_only/HR-06_employee_relations_case.md",
+      "classification": "hr_only",
+      "allowed_roles": [
+        "hr"
+      ],
+      "updated_at": "2026-12-03",
+      "owner": "Lila Bennett, VP People",
+      "word_count": 335,
+      "sha256": "e6c9cfdd097dc43852e1dae9c0c5123ca81af699f46ef5e3bc670360868e3c4a"
+    },
+    {
+      "document_id": "HR-07",
+      "title": "2026 year-end performance calibration | Mobile and Platform",
+      "path": "documents/hr_only/HR-07_performance_calibration.md",
+      "classification": "hr_only",
+      "allowed_roles": [
+        "hr"
+      ],
+      "updated_at": "2026-12-08",
+      "owner": "Deena Walsh, HR Business Partner",
+      "word_count": 334,
+      "sha256": "87ba0c5e9036f6ecb73b88548f037ece57f4266a94c6a48559812fec7a4b965a"
+    },
+    {
+      "document_id": "HR-08",
+      "title": "November recruiting funnel and agency review",
+      "path": "documents/hr_only/HR-08_recruiting_funnel.md",
+      "classification": "hr_only",
+      "allowed_roles": [
+        "hr"
+      ],
+      "updated_at": "2026-12-02",
+      "owner": "Sofia Grant, Talent Acquisition",
+      "word_count": 335,
+      "sha256": "3180c6e8ffeed426f882faccb62f6319c4c6d81aa1cb09edb27874a96965998f"
+    },
+    {
+      "document_id": "HR-09",
+      "title": "People analytics | November retention review",
+      "path": "documents/hr_only/HR-09_attrition_analysis.md",
+      "classification": "hr_only",
+      "allowed_roles": [
+        "hr"
+      ],
+      "updated_at": "2026-12-08",
+      "owner": "People Analytics",
+      "word_count": 341,
+      "sha256": "ba4fe86b6c69607eff86b16320b0090c68257fea96f5bc0d1cf44431e7541ba5"
+    },
+    {
+      "document_id": "HR-10",
+      "title": "Holiday coverage, payroll and leave review",
+      "path": "documents/hr_only/HR-10_holiday_coverage_payroll.md",
+      "classification": "hr_only",
+      "allowed_roles": [
+        "hr"
+      ],
+      "updated_at": "2026-12-16",
+      "owner": "People Operations & Payroll",
+      "word_count": 333,
+      "sha256": "78d6737f87e430cb70495d65f62381021e5255171ab1e022ba501eae52c66bf0"
+    },
+    {
+      "document_id": "ENG-01",
+      "title": "Dayglint platform architecture | Engineering onboarding",
+      "path": "documents/engineers_only/ENG-01_architecture_overview.md",
+      "classification": "engineers_only",
+      "allowed_roles": [
+        "engineer"
+      ],
+      "updated_at": "2026-10-06",
+      "owner": "Mateo Silva, CTO",
+      "word_count": 394,
+      "sha256": "7ea2e6040d7e4018386f0472d7ae3a1cf8a25df27596452b4803154432c246cc"
+    },
+    {
+      "document_id": "ENG-02",
+      "title": "RFC-184 | Circle collection authorization model",
+      "path": "documents/engineers_only/ENG-02_lantern_rfc.md",
+      "classification": "engineers_only",
+      "allowed_roles": [
+        "engineer"
+      ],
+      "updated_at": "2026-11-10",
+      "owner": "Nico Hart, Core Services",
+      "word_count": 382,
+      "sha256": "8e22be57e0ff2236ede79c0cc8577b8fc1952205f9ffbdcf4e0ee38dacd21ba2"
+    },
+    {
+      "document_id": "ENG-03",
+      "title": "Keepsake database schema | Collections and membership",
+      "path": "documents/engineers_only/ENG-03_schema_reference.md",
+      "classification": "engineers_only",
+      "allowed_roles": [
+        "engineer"
+      ],
+      "updated_at": "2026-11-20",
+      "owner": "Core Services",
+      "word_count": 357,
+      "sha256": "2e34791ec6c05d228b5b197c9d1f7aeed71412c739dc200ddacf7b6782fc79d9"
+    },
+    {
+      "document_id": "ENG-04",
+      "title": "Change plan | Lantern visibility migration",
+      "path": "documents/engineers_only/ENG-04_migration_plan.md",
+      "classification": "engineers_only",
+      "allowed_roles": [
+        "engineer"
+      ],
+      "updated_at": "2026-11-24",
+      "owner": "Imani Cole, Database Platform",
+      "word_count": 372,
+      "sha256": "c039af4702bc326a7817f88c6d29438d8c1f201869b9f8d80239bccf35f839d9"
+    },
+    {
+      "document_id": "ENG-05",
+      "title": "Incident review | INC-2641 circle projection inconsistency",
+      "path": "documents/engineers_only/ENG-05_lantern_incident.md",
+      "classification": "engineers_only",
+      "allowed_roles": [
+        "engineer"
+      ],
+      "updated_at": "2026-12-14",
+      "owner": "Platform Reliability",
+      "word_count": 367,
+      "sha256": "644b861f7e8963ed31d0f53843f51b27b29599ece5c850b1658ce768179b4f01"
+    },
+    {
+      "document_id": "ENG-06",
+      "title": "Offline saves | Mobile synchronization design note",
+      "path": "documents/engineers_only/ENG-06_offline_sync_design.md",
+      "classification": "engineers_only",
+      "allowed_roles": [
+        "engineer"
+      ],
+      "updated_at": "2026-10-28",
+      "owner": "Rina Patel, Mobile Platform",
+      "word_count": 338,
+      "sha256": "f195d68a9bb726b6473c761b3cc126a7c04d19d31f68bb946c6b58afa72451e8"
+    },
+    {
+      "document_id": "ENG-07",
+      "title": "Infrastructure cost review | November actuals",
+      "path": "documents/engineers_only/ENG-07_infra_cost_review.md",
+      "classification": "engineers_only",
+      "allowed_roles": [
+        "engineer"
+      ],
+      "updated_at": "2026-12-07",
+      "owner": "Imani Cole, Platform Engineering",
+      "word_count": 330,
+      "sha256": "d027d956882dfde4ad5b0c1b7943b645562eaf26ff5cb2fbb14afd8376b2c938"
+    },
+    {
+      "document_id": "ENG-08",
+      "title": "Engineering reliability scorecard | November",
+      "path": "documents/engineers_only/ENG-08_engineering_metrics.md",
+      "classification": "engineers_only",
+      "allowed_roles": [
+        "engineer"
+      ],
+      "updated_at": "2026-12-04",
+      "owner": "Platform Reliability",
+      "word_count": 333,
+      "sha256": "40fc770a1d30af2c540e38136a69b582b2954739f92a5396918c84645fd85927"
+    },
+    {
+      "document_id": "ENG-09",
+      "title": "Lantern rollout checklist | 5% to 25% decision",
+      "path": "documents/engineers_only/ENG-09_lantern_rollout_gates.md",
+      "classification": "engineers_only",
+      "allowed_roles": [
+        "engineer"
+      ],
+      "updated_at": "2026-12-15",
+      "owner": "Elena Ruiz / Core Services Release Team",
+      "word_count": 356,
+      "sha256": "f7747950c6841134a7f96b87549a3a94a48fe1b741ed2e983062e456c71ddbea"
+    },
+    {
+      "document_id": "ENG-10",
+      "title": "Core Services and Platform | Holiday on-call handoff",
+      "path": "documents/engineers_only/ENG-10_oncall_handoff.md",
+      "classification": "engineers_only",
+      "allowed_roles": [
+        "engineer"
+      ],
+      "updated_at": "2026-12-16",
+      "owner": "Caleb Morgan, Engineering Manager",
+      "word_count": 365,
+      "sha256": "f7d1ed4051d67503764b8fee2a22b0e322d73a63e7718dc8337f724600dd4307"
+    }
+  ]
+}
