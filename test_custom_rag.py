@@ -21,9 +21,9 @@ class TestRouting(unittest.TestCase):
                                     RunnableLambda(model), authenticated_role="engineer")
         for question in ("Who has the highest salary at Dayglint?",
                          "Who got a poor performance review?"):
-            model.side_effect = ["alternative", '{"answer":"Unrelated details","evidence":[]}']
+            model.side_effect = ["alternative", rag.INSUFFICIENT]
             self.assertEqual(chain.invoke({"question": question}), rag.INSUFFICIENT)
-        model.side_effect = ["alternative", '{"answer":"Flexible PTO","evidence":["flexible paid-time-off policy"]}', "YES"]
+        model.side_effect = ["alternative", "Flexible PTO [GEN-05]"]
         self.assertEqual(chain.invoke({"question": "How do I request PTO?"}),
                          "Flexible PTO [GEN-05]")
         for doc in chunks:
@@ -76,41 +76,37 @@ class TestRouting(unittest.TestCase):
         self.assertEqual([doc for doc, _ in ranked], [b, a])
 
 
-class TestCitations(unittest.TestCase):
+class TestAnswers(unittest.TestCase):
     def setUp(self):
-        self.docs = [rag.Document(page_content=text, metadata={"document_id": key})
-                     for text, key in [("First", "GEN-01"), ("Second", "GEN-02"),
-                                       ("Third", "GEN-01")]]
-        self.titles = {"GEN-01": "Overview", "GEN-02": "Review"}
-        self.valid = '{"answer":"Supported.","citations":[3,1]}'
+        chunks, manifest = rag.load_chunks()
+        self.price = next(d for d in chunks if "$59.99/year" in d.page_content)
+        embeddings = Mock()
+        embeddings.embed_documents.return_value = [[1, 0], [0, 1], [-1, 0]]
+        embeddings.embed_query.return_value = [1, 0]
+        store = Mock()
+        self.retriever = store.as_retriever.return_value
+        self.retriever.batch.return_value = [[self.price]]
+        self.model = Mock()
+        self.chain = rag.build_rag_chain(store, manifest, embeddings,
+                                         RunnableLambda(self.model), authenticated_role="engineer")
+        self.request = {"question": "How much does Dayglint Plus cost annually in the US?"}
 
-    def test_selected_sources_only(self):
-        generate = Mock()
-        generate.invoke.return_value = self.valid
-        self.assertEqual(rag.cited_response(generate, "Q", self.docs, self.titles),
-                         "Supported.\n\nSources\n- GEN-01 — Overview")
-        self.assertIn("[3] Third", generate.invoke.call_args.args[0]["context"])
+    def test_plain_text_price_and_citation(self):
+        answer = "Dayglint Plus costs $59.99 annually in the US. [GEN-01]"
+        self.model.side_effect = ["annual pricing", answer]
+        self.assertEqual(self.chain.invoke(self.request), answer)
+        context = self.model.call_args.args[0].to_string()
+        self.assertIn("[Source: GEN-01]", context)
+        self.assertIn("$59.99/year", context)
+        self.assertEqual(self.model.call_count, 2)
 
-    def test_retry_with_same_context(self):
-        for invalid in ["bad JSON", "{}", '{"answer":"X","citations":[]}',
-                        '{"answer":"X","citations":[1,4]}',
-                        '{"answer":"X","citations":[true]}',
-                        '{"answer":"X [HR-10]","citations":[1]}']:
-            generate = Mock()
-            generate.invoke.side_effect = [invalid, self.valid]
-            self.assertIn("Supported.", rag.cited_response(generate, "Q", self.docs, self.titles))
-            first, second = generate.invoke.call_args_list
-            self.assertEqual(first.args[0]["context"], second.args[0]["context"])
-            self.assertTrue(second.args[0]["feedback"])
-
-    def test_fallback(self):
-        generate = Mock()
-        generate.invoke.return_value = '{"answer":"X","citations":[0]}'
-        self.assertEqual(rag.cited_response(generate, "Q", self.docs, self.titles), rag.UNVERIFIED)
-        self.assertEqual(generate.invoke.call_count, 2)
+    def test_empty_retrieval_skips_answer_generation(self):
+        self.retriever.batch.return_value = []
+        self.model.side_effect = ["annual pricing"]
+        self.assertEqual(self.chain.invoke(self.request), rag.INSUFFICIENT)
+        self.model.assert_called_once()
 
     def test_uncited_responses(self):
         for message in [rag.OUT_OF_SCOPE, rag.INSUFFICIENT]:
-            generate = Mock()
-            generate.invoke.return_value = rag.json.dumps({"answer": message, "citations": []})
-            self.assertEqual(rag.cited_response(generate, "Q", self.docs, self.titles), message)
+            self.model.side_effect = ["alternative", message]
+            self.assertEqual(self.chain.invoke(self.request), message)

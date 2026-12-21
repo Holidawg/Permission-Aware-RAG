@@ -1,0 +1,28 @@
+- test the rag w all the questions (done)
+- turn the RAG into an API
+
+[ ]Reorganize existing RAG files
+[ ] Install FastAPI and Uvicorn
+[ ] Create POST /chat endpoint
+[ ] Test RAG through Swagger UI
+
+- authentication
+
+[ ]Create Supabase project
+[ ] Create profiles table and RLS
+[ ] Create three test accounts
+[ ] Implement login and logout
+
+- frontend
+[ ] Initialize React + Vite
+[ ] Build simple login page
+[ ] Build simple chat page
+[ ] Connect frontend to FastAPI
+[ ] Configure CORS
+
+- authorization
+[ ] Verify Supabase access tokens in FastAPI
+[ ] Look up authenticated user role
+[ ] Bind verified role to RAG chain
+[ ] Reject unauthenticated requests
+[ ] Test cross-role document access
