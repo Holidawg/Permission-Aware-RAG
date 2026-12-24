@@ -23,3 +23,15 @@
 - Execute POST /logout and clear the token in **Authorize**. Logout revokes the
   current refresh session. Issued access tokens may remain valid until expiry.
   Sign in again after expiry. This API does not return refresh tokens.
+
+## Employee workspace
+
+Build the React screens with `cd frontend && npm ci && npm run build`.
+From the repository root start `.venv/bin/python -m uvicorn backend.main:app --reload`
+and open http://127.0.0.1:8000/app/. FastAPI mounts the built files at startup.
+For UI development, run `npm run dev` in frontend with FastAPI running on port 8000.
+The development proxy and production mount keep browser requests on the same origin.
+
+The token and conversation are in memory. Refreshing clears both locally.
+Use the sign-out button to request server logout. With Chrome installed and
+the built app running, `node frontend/check.mjs` checks the UI with mocked sessions.

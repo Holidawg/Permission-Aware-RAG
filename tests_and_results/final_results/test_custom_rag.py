@@ -110,3 +110,12 @@ class TestAnswers(unittest.TestCase):
         for message in [rag.OUT_OF_SCOPE, rag.INSUFFICIENT]:
             self.model.side_effect = ["alternative", message]
             self.assertEqual(self.chain.invoke(self.request), message)
+
+    def test_missing_citation_retries_with_retrieved_sources(self):
+        answer = "Plus costs $59.99/year."
+        self.model.side_effect = ["pricing", answer, answer + " [GEN-01]"]
+        self.assertEqual(self.chain.invoke(self.request), answer + " [GEN-01]")
+
+    def test_unverified_citations_are_rejected(self):
+        self.model.side_effect = ["pricing", "Price [HR-09]", "Price [GEN-99]"]
+        self.assertEqual(self.chain.invoke(self.request), rag.INSUFFICIENT)

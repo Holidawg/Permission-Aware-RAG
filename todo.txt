@@ -11,16 +11,16 @@
 [x] Test database connection
 [x] Create user_roles table
 [ ] Verify user_roles RLS and write permissions
-[ ] Create three test accounts
+[x] Create three test accounts
 [x] Implement login and logout
 [ ] Test live login, authorized chat and logout with each account
 
 - frontend
-[ ] Initialize React + Vite
-[ ] Build simple login page
-[ ] Build simple chat page
-[ ] Connect frontend to FastAPI
-[ ] Configure CORS
+[x ] Initialize React + Vite
+[x ] Build simple login page
+[x ] Build simple chat page
+[x ] Connect frontend to FastAPI
+[x] Serve UI and API on the same origin
 
 - authorization
 [x] Verify Supabase access tokens in FastAPI

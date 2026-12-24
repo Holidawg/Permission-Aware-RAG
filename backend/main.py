@@ -1,9 +1,11 @@
 # From the project root: .venv/bin/python -m uvicorn backend.main:app --reload
 from functools import cache
+from pathlib import Path
 
 import httpx
 from fastapi import Depends, FastAPI, Request
 from fastapi.responses import JSONResponse
+from fastapi.staticfiles import StaticFiles
 from langchain_ollama import ChatOllama, OllamaEmbeddings
 from pydantic import BaseModel
 from supabase import AuthApiError, AuthError, PostgrestAPIError
@@ -61,3 +63,13 @@ def home():
 @app.post("/chat")
 def query(request: QueryRequest, role: auth.Role = Depends(auth.get_user_role)):
     return {"answer": run_rag(question=request.question, role=role)}
+
+
+@app.get("/me")
+def me(role: auth.Role = Depends(auth.get_user_role)):
+    return {"role": role}
+
+
+frontend = Path(__file__).resolve().parents[1] / "frontend" / "dist"
+if frontend.is_dir():
+    app.mount("/app", StaticFiles(directory=frontend, html=True), name="workspace")

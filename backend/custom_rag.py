@@ -180,7 +180,22 @@ def build_rag_chain(store, manifest, embeddings, llm, *, authenticated_role):
         context = "\n\n".join(
             f"[Source: {doc.metadata['document_id']}]\n{doc.page_content}" for doc in docs
         )
-        return generate.invoke({"context": context, "question": question})
+        sources = {doc.metadata["document_id"] for doc in docs}
+        inputs = {"context": context, "question": question}
+        for attempt in range(2):
+            if attempt:
+                choices = " ".join(f"[{source}]" for source in sorted(sources))
+                inputs["question"] = (
+                    f"{question}\nFor each factual answer, start with the supporting "
+                    f"document ID in brackets. Choose only relevant IDs from: {choices}"
+                )
+            answer = generate.invoke(inputs).strip()
+            if answer in (OUT_OF_SCOPE, INSUFFICIENT):
+                return answer
+            citations = set(re.findall(r"\[([A-Z]+-\d+)\]", answer))
+            if citations and citations <= sources:
+                return answer
+        return INSUFFICIENT
 
     return RunnableLambda(answer)
 

@@ -1,0 +1,47 @@
+* {box-sizing:border-box}
+:root {font: 18px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#efefef;--line:#282828;--muted:#cacaca}
+#root {min-height:100dvh;display:grid;place-items:center;padding:20px}
+main {display:flex;flex-direction:column;width:min(100%,460px);height:min(660px,100dvh - 40px);border:1.5px solid var(--line);border-radius:24px;padding:20px;min-width:0}
+header,.role,strong,button,.composer {display:flex;align-items:center;gap:11px}
+svg {height:1.17em;width:1.17em;flex:none}
+header {font-size:23px;letter-spacing:-.5px;font-weight:600;min-height:40px}
+.login {height:auto;min-height:min(570px,100dvh - 40px)}
+.login form {margin:56px 0 44px}
+h1 {font-size:25px;line-height:1.25;letter-spacing:-.6px;margin:0;font-weight:600}
+.login p,label,footer,.role,.sources,.wait {color:var(--muted)}
+.login p {margin:18px 0}
+label {display:block;margin:17px 0;font-weight:500}
+input,button {font:inherit;color:inherit;background:none;border:none}
+input {width:100%;min-width:0;color:#fff;font-size:16px;font-weight:400;padding:14px 12px}
+input::placeholder {color:#bcbcbc;opacity:1}
+label input,.composer {border:1.5px solid var(--line);border-radius:13px}
+label input {display:block;margin-top:6px}
+button {cursor:pointer;justify-content:center;padding:8px;border-radius:9px}
+button:disabled {cursor:default;opacity:.7}
+button:hover:not(:disabled) {background:#202020}
+:focus-visible {outline:2px solid #aaa;outline-offset:2px}
+.primary {width:100%;background:#292929;color:white;font-weight:500;padding:13px}
+.primary:hover:not(:disabled) {background:#383838}
+footer {text-align:center;margin-top:auto}
+p[role=alert] {color:#ffb4ad;font-size:16px}
+.chat header {justify-content:space-between;border-bottom:1.5px solid var(--line);padding-bottom:22px}
+.chat header button {font-size:17px;margin-right:-7px;color:var(--muted)}
+.role {margin:30px 0 12px}
+section {overflow:auto;flex:1;min-height:0;overflow-wrap:anywhere;padding:36px 0 12px;scrollbar-width:thin}
+article,.suggest {font-size:16px}
+.suggest,.question {margin:24px 0 22px;padding:9px 11px;text-align:left}
+.suggest {border:1px solid var(--line)}
+strong {font-weight:500}
+article p {margin:18px 0 4px;white-space:pre-wrap}
+.sources {font-size:17px}
+.composer {margin-top:16px;padding:4px 5px 4px 0}
+.composer:focus-within {border-color:#999}
+.composer input {outline:none}
+@media(max-width:510px),(max-height:530px){
+  #root {padding:0}
+  main {height:100dvh;border:0;border-radius:0}
+  .login {min-height:100dvh}
+  .login form {margin:36px 0}
+  .role {margin:18px 0 0}
+  section {padding-top:24px}
+}
