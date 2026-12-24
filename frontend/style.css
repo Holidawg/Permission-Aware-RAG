@@ -2,7 +2,7 @@
 
 * {box-sizing:border-box}
 :root {font: 18px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#efefef;--line:#282828;--muted:#cacaca}
-#root {min-height:100dvh;display:grid;place-items:center;padding:20px}
+#root {min-height:100dvh;display:grid;place-items:center}
 main {display:flex;flex-direction:column;width:min(100%,460px);height:min(660px,100dvh - 40px);border:1.5px solid var(--line);border-radius:24px;padding:20px;min-width:0}
 header,.role,strong,button,.composer {display:flex;align-items:center;gap:11px}
 svg {height:1.17em;width:1.17em;flex:none}
@@ -11,33 +11,63 @@ header {font-size:23px;letter-spacing:-.5px;font-weight:600;min-height:40px}
 input,button {font:inherit;color:inherit;background:none;border:none}
 input {width:100%;min-width:0;color:#fff;font-size:16px;font-weight:400;padding:14px 12px}
 input::placeholder {color:#bcbcbc;opacity:1}
-.composer {border:1.5px solid var(--line);border-radius:13px}
+
 button {cursor:pointer;justify-content:center;padding:8px;border-radius:9px}
 button:disabled {cursor:default;opacity:.7}
 button:hover:not(:disabled) {background:#202020}
 :focus-visible {outline:2px solid #aaa;outline-offset:2px}
 p[role=alert] {color:#ffb4ad;font-size:16px}
-.chat header {justify-content:space-between;border-bottom:1.5px solid var(--line);padding-bottom:22px}
-.chat header button {font-size:17px;margin-right:-7px;color:var(--muted)}
-.role {margin:30px 0 12px}
-section {overflow:auto;flex:1;min-height:0;overflow-wrap:anywhere;padding:36px 0 12px;scrollbar-width:thin}
-article,.suggest {font-size:16px}
-.suggest,.question {margin:24px 0 22px;padding:9px 11px;text-align:left}
-.suggest {border:1px solid var(--line)}
-strong {font-weight:500}
-article p {margin:18px 0 4px;white-space:pre-wrap}
-.sources {font-size:17px}
-.composer {margin-top:16px;padding:4px 5px 4px 0}
-.composer:focus-within {border-color:#999}
-.composer input {outline:none}
-@media(max-width:510px),(max-height:530px){
-  #root {padding:0}
-  main {height:100dvh;border:0;border-radius:0}
-  .role {margin:18px 0 0}
-  section {padding-top:24px}
-}
 
-#root:has(.login) {padding:0}
+.chat {
+  position:relative;
+  isolation:isolate;
+  width:100%;
+  height:100dvh;
+  padding:clamp(12px,3vh,32px) max(14px, (100% - 660px)/2);
+  background:#0b0b0c;
+  border:none;
+  border-radius:0;
+  font:700 18px/1.45 "Anonymous Pro",monospace;
+  --muted:#ffffffa6;
+}
+.chat :is(header,h1,button,article) {letter-spacing:-.04em}
+.chat header {font-size:19px;gap:7px}
+.chat header svg {color:#82baff}
+.chat header button {margin-left:auto;font-size:16px}
+.chat header button svg {color:var(--muted)}
+.chat section {overflow:auto;flex:1;min-height:0;overflow-wrap:anywhere;scrollbar-width:thin}
+.welcome {display:flex;flex-direction:column;align-items:center;min-height:100%;padding-top:clamp(10px,6vh,72px)}
+.welcome .signal-orb {max-width:min(100%,20dvh);flex:none}
+.welcome h1 {margin:14px 0 30px;font-size:18px;line-height:1.35;text-align:center;color:var(--muted)}
+.prompts {margin-top:auto;display:flex;flex-direction:column;align-items:flex-end;gap:9px;width:100%}
+.suggest,.question {font-size:16px;padding:9px 14px;background:#1b1c20;border:1px solid #ffffff0c;border-radius:11px;text-align:left}
+.more,.role {color:#999da6;font-size:15px}
+.more {padding:6px 12px}
+.question {width:fit-content;max-width:90%;margin:32px 0 24px auto}
+article {padding:0 10px 24px}
+article strong {color:#b4d5f5}
+article p {margin:12px 0;white-space:pre-wrap}
+.sources {font-size:16px}
+@media (prefers-reduced-motion:no-preference) and (forced-colors:none) {
+  .chat .wait {
+    width:fit-content;
+    background:linear-gradient(105deg,#999da6 38%,#fff 50%,#999da6 62%) 100% 0 / 300% 100%;
+    background-clip:text;
+    color:transparent;
+    animation:thinking 1.8s linear infinite;
+  }
+}
+@keyframes thinking {to {background-position:0 0}}
+.composer {display:grid;grid-template-columns:1fr auto;gap:0;margin-top:14px;background:#17181b;border:1px solid #ffffff14;border-radius:16px}
+.composer:focus-within {border-color:#6486ad}
+.composer input {grid-column:1/-1;outline:none;font:400 16px Menlo,monospace;padding:16px;border-bottom:1px solid #ffffff0c}
+.composer input::placeholder {color:#979ba5}
+.role {padding-left:16px;gap:7px}
+.role svg {color:#82baff}
+.composer button {width:44px;height:40px;margin:2px 5px;color:#82baff}
+.composer button:disabled {color:#868993}
+.chat button:hover:not(:disabled) {background:#242a36}
+
 .login {
   position:relative;
   isolation:isolate;
