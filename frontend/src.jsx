@@ -1,8 +1,10 @@
 import React, {useState, useRef, useEffect} from 'react'
 import {createRoot} from 'react-dom/client'
+import FluxLines from './FluxLines'
 import './style.css'
 
 const paths = {
+  lock: 'M5 10h14v12H5z M7 10V7a5 5 0 0 1 10 0v3',
   logo: 'M2 10 7 4h10l5 6H2ZM4 14h16M5 18h14',
   user: 'M4 21a8 8 0 0 1 16 0M17 7a5 5 0 1 1-10 0 5 5 0 1 1 10 0',
   exit: 'M10 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h5M10 12h11m-5-5 5 5-5 5',
@@ -59,16 +61,26 @@ function Login({enter, notice}) {
     }
   }
   return <main className="login">
-    <header><Icon name="logo"/>dayglint.</header>
+    <FluxLines
+      colors={["#002cee","#3b82f6","#ffffff"]}
+      glow={2}
+      rimWidth={0.2}
+      lineWidth={1}
+      flowDirection="down"
+      mouseInteraction
+      clickSwirl
+      fluidity={0.09}
+    />
+    <span className="version">v1.0.0</span>
     <form onSubmit={submit}>
-      <h1>Welcome back.</h1>
-      <p>Sign in to your employee workspace.</p>
-      <label>Work email<input name="email" type="email" autoComplete="username" placeholder="employee@dayglint.com" required/></label>
-      <label>Password<input name="password" type="password" autoComplete="current-password" placeholder="••••••••••" required/></label>
-      <button className="primary" disabled={busy}>{busy ? 'Signing in…' : 'Sign in'}</button>
+      <h1>dayglintRAG</h1>
+      <p>Internal Knowledge System</p>
+      <input aria-label="Work email" name="email" type="email" autoComplete="username" placeholder="username@dayglint.com" required/>
+      <input aria-label="Password" name="password" type="password" autoComplete="current-password" placeholder="password" required/>
+      <button className="primary" disabled={busy}>{busy ? 'AUTHENTICATING…' : 'AUTHENTICATE'}</button>
       {error && <p role="alert">{error}</p>}
+      <footer><Icon name="lock"/>Authorized Personnel Only</footer>
     </form>
-    <footer>Internal employee access only</footer>
   </main>
 }
 

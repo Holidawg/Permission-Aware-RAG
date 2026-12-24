@@ -1,3 +1,5 @@
+@import '@fontsource/anonymous-pro/latin-700.css';
+
 * {box-sizing:border-box}
 :root {font: 18px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#efefef;--line:#282828;--muted:#cacaca}
 #root {min-height:100dvh;display:grid;place-items:center;padding:20px}
@@ -5,24 +7,15 @@ main {display:flex;flex-direction:column;width:min(100%,460px);height:min(660px,
 header,.role,strong,button,.composer {display:flex;align-items:center;gap:11px}
 svg {height:1.17em;width:1.17em;flex:none}
 header {font-size:23px;letter-spacing:-.5px;font-weight:600;min-height:40px}
-.login {height:auto;min-height:min(570px,100dvh - 40px)}
-.login form {margin:56px 0 44px}
-h1 {font-size:25px;line-height:1.25;letter-spacing:-.6px;margin:0;font-weight:600}
-.login p,label,footer,.role,.sources,.wait {color:var(--muted)}
-.login p {margin:18px 0}
-label {display:block;margin:17px 0;font-weight:500}
+.role,.sources,.wait {color:var(--muted)}
 input,button {font:inherit;color:inherit;background:none;border:none}
 input {width:100%;min-width:0;color:#fff;font-size:16px;font-weight:400;padding:14px 12px}
 input::placeholder {color:#bcbcbc;opacity:1}
-label input,.composer {border:1.5px solid var(--line);border-radius:13px}
-label input {display:block;margin-top:6px}
+.composer {border:1.5px solid var(--line);border-radius:13px}
 button {cursor:pointer;justify-content:center;padding:8px;border-radius:9px}
 button:disabled {cursor:default;opacity:.7}
 button:hover:not(:disabled) {background:#202020}
 :focus-visible {outline:2px solid #aaa;outline-offset:2px}
-.primary {width:100%;background:#292929;color:white;font-weight:500;padding:13px}
-.primary:hover:not(:disabled) {background:#383838}
-footer {text-align:center;margin-top:auto}
 p[role=alert] {color:#ffb4ad;font-size:16px}
 .chat header {justify-content:space-between;border-bottom:1.5px solid var(--line);padding-bottom:22px}
 .chat header button {font-size:17px;margin-right:-7px;color:var(--muted)}
@@ -40,8 +33,68 @@ article p {margin:18px 0 4px;white-space:pre-wrap}
 @media(max-width:510px),(max-height:530px){
   #root {padding:0}
   main {height:100dvh;border:0;border-radius:0}
-  .login {min-height:100dvh}
-  .login form {margin:36px 0}
   .role {margin:18px 0 0}
   section {padding-top:24px}
+}
+
+#root:has(.login) {padding:0}
+.login {
+  position:relative;
+  isolation:isolate;
+  width:100%;
+  height:auto;
+  min-height:100dvh;
+  justify-content:center;
+  align-items:center;
+  border:0;
+  border-radius:0;
+  padding:64px 20px 84px;
+  background:#0b0b0c;
+  color:rgb(255 255 255 / 50%);
+  font:700 17px/20px "Anonymous Pro",monospace;
+  text-align:center;
+}
+.login :is(.version,h1,p,button,footer) {letter-spacing:-.04em}
+.login > .flux-lines-container {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  z-index:-1;
+  pointer-events:none;
+  mask-image:radial-gradient(ellipse 290px 260px at center,transparent 50%,black 100%);
+}
+.version {background:transparent;position:absolute;right:7.4%;top:min(9.2vh,80px);font-size:17px}
+.login form {width:min(100%,351px);position:relative;left:2px}
+.login h1 {margin:0 4px 0 0;color:white;font-size:40px;line-height:44px}
+.login p {margin:13px 0 35px}
+.login input {
+  display:block;
+  font:400 17px/20px Menlo,monospace;
+  letter-spacing:normal;
+  height:40px;
+  padding:4px 0 0;
+  border-bottom:1px solid #84a2c2;
+}
+.login input + input {margin-top:25px}
+.login input::placeholder {color:#b4d5f5}
+.login input:focus {outline:none;border-color:#69b4ff;box-shadow:0 1px #69b4ff}
+.login .primary {
+  width:100%;
+  height:63px;
+  margin-top:42px;
+  border:1px solid #8aaad3;
+  border-radius:0;
+  background:#1c2951;
+  color:white;
+  font-size:16px;
+}
+.login .primary:hover:not(:disabled) {background:#293e78}
+.login footer {display:flex;align-items:center;justify-content:center;gap:7px;margin-top:16px}
+.login footer svg {width:15px;height:15px;stroke-width:1.3}
+@media(max-width:760px),(max-height:620px) {
+  .version {top:20px;font-size:14px}
+  .login > .flux-lines-container {mask-image:radial-gradient(ellipse 65% 245px at center,transparent 45%,black)}
+  .login form {background:radial-gradient(ellipse closest-side,#0b0b0c 65%,transparent)}
+  .login h1 {font-size:min(40px,10vw)}
 }
