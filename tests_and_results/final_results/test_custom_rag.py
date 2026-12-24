@@ -3,7 +3,7 @@ from unittest.mock import Mock
 
 from langchain_core.runnables import RunnableLambda
 
-import custom_rag as rag
+import backend.custom_rag as rag
 
 
 class TestRouting(unittest.TestCase):

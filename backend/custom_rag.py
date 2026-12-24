@@ -15,7 +15,7 @@ from langchain_ollama import ChatOllama, OllamaEmbeddings
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 
 
-ROOT = Path(__file__).resolve().parent / "dayglint_rag"
+ROOT = Path(__file__).resolve().parents[1] / "dayglint_rag"
 
 # Load document chunks and verify against manifest. This is done at startup to avoid
 # loading unverified documents at query time, which could be a security risk.

@@ -1,5 +1,6 @@
 ###### Langchain ######
 import os
+from pathlib import Path
 os.environ["USER_AGENT"] = "RAG_Final/1.0"
 os.environ["LANGCHAIN_TRACING_V2"] = "false"
 os.environ["ANONYMIZED_TELEMETRY"] = "False"
@@ -18,7 +19,7 @@ from langchain_ollama import ChatOllama, OllamaEmbeddings
 
 # Load Documents
 loader = DirectoryLoader(
-    "dayglint_rag",
+    str(Path(__file__).resolve().parents[1] / "dayglint_rag"),
     glob="**/*.md",
     loader_cls=TextLoader,
     loader_kwargs={"encoding": "utf-8"}
