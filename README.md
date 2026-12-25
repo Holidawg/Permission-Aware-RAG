@@ -35,3 +35,5 @@ The development proxy and production mount keep browser requests on the same ori
 The token and conversation are in memory. Refreshing clears both locally.
 Use the sign-out button to request server logout. With Chrome installed and
 the built app running, `node frontend/check.mjs` checks the UI with mocked sessions.
+
+### Test app at http://127.0.0.1:8000/app
