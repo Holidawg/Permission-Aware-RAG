@@ -1,4 +1,5 @@
 # Permission-Aware-RAG
+Check the Wiki to understand each file + learn more about how this specific RAG chain was built and why I made the decisions I made. 
 
 ## Supabase authentication
 
